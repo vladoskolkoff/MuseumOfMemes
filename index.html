@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музей мемов - Виртуальная коллекция</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Главный заголовок -->
+<header class="header">
+    <div class="container">
+        <h1 class="header-title">🎭 Музей мемов 🎭</h1>
+        <p class="header-subtitle"> Лучшее что останется после нас </p>
+    </div>
+</header>
+
+<!-- Панель поиска -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-container">
+            <label for="searchInput"></label><input type="text" id="searchInput" placeholder="Поиск мемов по названию, описанию или категории...">
+            <button id="searchBtn">🔍</button>
+        </div>
+    </div>
+</section>
+
+<!-- Навигация по категориям -->
+<nav class="categories-nav">
+    <div class="container">
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">Все мемы</button>
+            <button class="tab-btn" data-category="classic">Классические</button>
+            <button class="tab-btn" data-category="gaming">Gaming</button>
+            <button class="tab-btn" data-category="animals">Животные</button>
+            <button class="tab-btn" data-category="modern">Современные</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Основная галерея мемов -->
+<main class="main-content">
+    <div class="container">
+        <div class="memes-grid" id="memesGrid"></div>
+
+        <!-- Сообщение когда нет результатов -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <h3>Мемы не найдены 😢</h3>
+            <p>Попробуйте изменить поисковый запрос</p>
+        </div>
+    </div>
+</main>
+
+<!-- Модальное окно для просмотра мема -->
+<div class="modal" id="memeModal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <div class="modal-body">
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="modal-info">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-meta">
+                    <span class="modal-year" id="modalYear"></span>
+                    <span class="modal-category" id="modalCategory"></span>
+                    <span class="modal-source" id="modalSource"></span>
+                </div>
+                <div class="modal-rating">
+                    <button class="rating-btn like-btn" id="likeBtn">👍 <span id="likeCount">0</span></button>
+                    <button class="rating-btn dislike-btn" id="dislikeBtn">👎 <span id="dislikeCount">0</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Форма добавления нового мема и  отправки на модерацию -->
+<section class="add-meme-section">
+    <div class="container">
+        <button class="add-meme-btn" id="showAddForm">➕ Добавить мем</button>
+
+        <div class="add-meme-form" id="addMemeForm" style="display: none;">
+            <h3>Добавить новый мем</h3>
+            <form id="memeForm">
+                <div class="form-group">
+                    <label for="memeName">Название мема:</label>
+                    <input type="text" id="memeName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memeDescription">Описание:</label>
+                    <textarea id="memeDescription" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="memeCategory">Категория:</label>
+                    <select id="memeCategory" required>
+                        <option value="classic">Классические</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="animals">Животные</option>
+                        <option value="modern">Современные</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="memeYear">Год появления:</label>
+                    <input type="number" id="memeYear" min="1990" max="2025" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memeImage">URL изображения:</label>
+                    <input type="url" id="memeImage" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memeSource">Источник:</label>
+                    <input type="text" id="memeSource">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit">Добавить мем</button>
+                    <button type="button" id="cancelAdd">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- супер пасхалко брейнрот -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Музей мемов. Все права не защищены.</p>
+        <p>Что попало в Интернет, уже не пропадёт оттуда</p>
+        <!-- Скрытая кнопка пасхалка -->
+        <button class="easter-egg" id="easterEgg">пасхалко</button>
+    </div>
+</footer>
+
+<!-- Пасхалка - всплывающий мем -->
+<div class="easter-egg-popup" id="easterEggPopup">
+    <div class="easter-egg-content">
+        <img src="images/pashalko_krokodil.jpg" alt="Surprise Meme">
+        <p>🎉 На вас нападает крокодило-бомбардилло и его приспешница балерина-капучина и тутун-сахур!!! 🎉</p>
+        <button class="rage-btn" id="rageBtn">только не эти крокодилы..</button>
+        <button id="closeEasterEgg">Закрыть</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
